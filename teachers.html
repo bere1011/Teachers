@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Freshman Compass</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    overflow-x: hidden;
+}
+
+.teacher-card{
+    transition: 0.3s;
+}
+
+.teacher-card:hover{
+    transform: translateY(-5px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR SUPERIOR -->
+<div class="fixed top-0 left-0 w-full h-[70px] bg-[#081d58] flex items-center justify-between px-6 shadow-lg z-50">
+
+    <!-- IZQUIERDA -->
+    <div class="flex items-center gap-3">
+
+        <img 
+        src="img/IMG-20260417-WA0021.jpg"
+        class="w-12 h-12 rounded-full object-cover bg-white p-1">
+
+        <h1 class="text-yellow-300 font-bold text-lg">
+            Freshman Compass
+        </h1>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="bg-white rounded-full px-4 py-2 w-[450px] shadow-lg flex items-center">
+
+        <input 
+        type="text"
+        id="searchInput"
+        placeholder="Search..."
+        class="flex-1 outline-none text-sm">
+
+        <button onclick="searchTeacher()" class="text-gray-600">
+            🔍
+        </button>
+
+    </div>
+
+    <!-- DERECHA -->
+    <div class="flex items-center gap-5">
+
+        <span class="text-yellow-400 text-xl">
+            🔔
+        </span>
+
+        <img 
+        src="https://i.pravatar.cc/100?img=13"
+        class="w-10 h-10 rounded-full border-2 border-white">
+
+    </div>
+
+</div>
+
+<!-- CONTENEDOR -->
+<div class="min-h-screen flex bg-cover bg-center pt-[70px]"
+style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1400&auto=format&fit=crop');">
+
+    <!-- SIDEBAR -->
+    <div class="w-[250px] bg-[#081d58] text-white flex flex-col py-6 shadow-2xl">
+
+        <!-- MENU -->
+        <div class="flex flex-col gap-5 text-[16px] mt-8">
+
+            <button class="flex items-center gap-4 px-8 py-4 hover:bg-[#102f7d] transition-all">
+                <span class="text-2xl">🏠</span>
+                <span>Home</span>
+            </button>
+
+            <button class="flex items-center gap-4 px-8 py-4 bg-white text-black font-semibold">
+                <span class="text-xl">👤</span>
+                <span>Teachers</span>
+            </button>
+
+            <button class="flex items-center gap-4 px-8 py-4 hover:bg-[#102f7d] transition-all">
+                <span class="text-xl">📅</span>
+                <span>Eventos</span>
+            </button>
+
+            <button class="flex items-center gap-4 px-8 py-4 hover:bg-[#102f7d] transition-all">
+                <span class="text-xl">❤️</span>
+                <span>Consejos</span>
+            </button>
+
+            <button class="flex items-center gap-4 px-8 py-4 hover:bg-[#102f7d] transition-all">
+                <span class="text-xl">💬</span>
+                <span>Comentarios</span>
+            </button>
+
+            <button class="flex items-center gap-4 px-8 py-4 hover:bg-[#102f7d] transition-all">
+                <span class="text-xl">🏫</span>
+                <span>Nuestro Centro</span>
+            </button>
+
+        </div>
+
+        <!-- BOTON -->
+        <div class="mt-auto flex justify-center">
+
+            <button class="bg-yellow-300 text-black font-bold text-sm rounded-2xl px-6 py-4 shadow-lg hover:bg-yellow-400">
+                ¡Discover y study!
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="flex-1 p-8 bg-white/10 backdrop-blur-sm">
+
+        <!-- TITULO -->
+        <div class="mt-6">
+
+            <h1 class="text-5xl font-bold text-black">
+                Conoce nuestros maestros
+            </h1>
+
+            <p class="mt-5 italic font-bold text-[22px] max-w-[700px]">
+                Nuestros profesores están aquí para guiarte,
+                inspirarte y ayudarte a alcanzar tus metas
+            </p>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="flex gap-6 mt-10 flex-wrap">
+
+            <button class="bg-[#14225e] text-white px-6 py-3 rounded-full text-sm shadow-lg">
+                Todos los maestros
+            </button>
+
+            <button class="bg-sky-200 px-10 py-3 rounded-full">
+                English
+            </button>
+
+            <button class="bg-sky-200 px-10 py-3 rounded-full">
+                Computing
+            </button>
+
+            <button class="bg-sky-200 px-10 py-3 rounded-full">
+                Values
+            </button>
+
+            <button class="bg-sky-200 px-10 py-3 rounded-full">
+                Administración
+            </button>
+
+        </div>
+
+        <!-- CARDS -->
+        <div id="teacherContainer" class="grid grid-cols-4 gap-8 mt-10">
+
+            <!-- CARD 1 -->
+<div class="teacher-card w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <!-- CONTENIDO -->
+    <div class="p-6">
+
+        <img 
+        src="https://i.pravatar.cc/150?img=32"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">
+            Miss Keiry
+        </h2>
+
+        <p class="text-sky-400 text-[18px]">
+            English
+        </p>
+
+        <div class="mt-3 text-gray-400 text-xl">
+            ✉️
+        </div>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">
+            keiry.rodriguuez@adoc.superate.org
+        </p>
+
+        <div class="mt-4 text-[18px]">
+            📅
+        </div>
+
+        <p class="text-[18px] mt-2">
+            Mon-Fri
+        </p>
+
+        <div class="mt-2 text-[18px]">
+            ⏰
+        </div>
+
+        <p class="text-[18px]">
+            07:00 A.M - 7:00 P.M
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        <p class="text-[16px] leading-relaxed text-center">
+            “Inspirando mentes a través del idioma.”
+        </p>
+    </div>
+
+</div>
+
+
+<!-- CARD 2 -->
+<div class="teacher-card w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <!-- CONTENIDO -->
+    <div class="p-6">
+
+        <img 
+        src="https://i.pravatar.cc/150?img=12"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">
+            Teacher Kevin
+        </h2>
+
+        <p class="text-sky-400 text-[18px]">
+            Computing
+        </p>
+
+        <div class="mt-3 text-gray-400 text-xl">
+            ✉️
+        </div>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">
+            kevin.hernandez@adoc.superate.org
+        </p>
+
+        <div class="mt-4 text-[18px]">
+            📅
+        </div>
+
+        <p class="text-[18px] mt-2">
+            Mon-Fri
+        </p>
+
+        <div class="mt-2 text-[18px]">
+            ⏰
+        </div>
+
+        <p class="text-[18px]">
+            07:00 A.M - 7:00 P.M
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        <p class="text-[16px] leading-relaxed text-center">
+            “Enseñando el futuro de la tecnología.”
+        </p>
+    </div>
+
+</div>
+
+            <!-- CARD 3 -->
+<div class="teacher-card w-[260px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <!-- CONTENIDO -->
+    <div class="p-6">
+
+        <img 
+        src="https://i.pravatar.cc/150?img=47"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">
+            Miss Analú
+        </h2>
+
+        <p class="text-sky-400 text-[18px]">
+            Values
+        </p>
+
+        <div class="mt-3 text-gray-400 text-xl">
+            ✉️
+        </div>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">
+            ana.nieto@adoc.superate.org
+        </p>
+
+        <div class="mt-4 text-[18px]">
+            📅
+        </div>
+
+        <p class="text-[18px] mt-2">
+            Mon-Fri
+        </p>
+
+        <div class="mt-2 text-[18px]">
+            ⏰
+        </div>
+
+        <p class="text-[18px]">
+            07:00 A.M - 7:00 P.M
+        </p>
+
+    </div>
+
+    <!-- FOOTER AZUL -->
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        <p class="text-[16px] leading-relaxed">
+            “Los valores moldean quiénes somos.”
+        </p>
+    </div>
+
+</div>
+
+            <!-- CARD 4 -->
+<div class="teacher-card w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <!-- CONTENIDO -->
+    <div class="p-6">
+
+        <img 
+        src="https://i.pravatar.cc/150?img=20"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">
+            Miss Marielos
+        </h2>
+
+        <p class="text-sky-400 text-[18px]">
+            Values
+        </p>
+
+        <div class="mt-3 text-gray-400 text-xl">
+            ✉️
+        </div>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">
+            jessica.angel@adoc.superate.org
+        </p>
+
+        <div class="mt-4 text-[18px]">
+            📅
+        </div>
+
+        <p class="text-[18px] mt-2">
+            Mon-Fri
+        </p>
+
+        <div class="mt-2 text-[18px]">
+            ⏰
+        </div>
+
+        <p class="text-[18px]">
+            07:00 A.M - 7:00 P.M
+        </p>
+
+    </div>
+    <!-- CARD 5 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=5"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Miss Laura</h2>
+        <p class="text-sky-400 text-[18px]">English</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">laura@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Teaching with passion.”
+    </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=6"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Teacher Mario</h2>
+        <p class="text-sky-400 text-[18px]">Computing</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">mario@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Code the future.”
+    </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=7"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Miss Sofia</h2>
+        <p class="text-sky-400 text-[18px]">Values</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">sofia@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Respect is everything.”
+    </div>
+</div>
+
+<!-- CARD 8 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=8"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Teacher Alex</h2>
+        <p class="text-sky-400 text-[18px]">English</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">alex@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Learn English easily.”
+    </div>
+</div>
+
+<!-- CARD 9 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=9"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Miss Carla</h2>
+        <p class="text-sky-400 text-[18px]">Values</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">carla@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Be kind always.”
+    </div>
+</div>
+
+<!-- CARD 10 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=10"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Teacher Diego</h2>
+        <p class="text-sky-400 text-[18px]">Computing</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">diego@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “Think like a programmer.”
+    </div>
+</div>
+
+<!-- CARD 11 -->
+<div class="teacher-card extra hidden w-[260px] min-h-[520px] bg-white rounded-[30px] overflow-hidden shadow-xl text-center flex flex-col justify-between">
+
+    <div class="p-6">
+        <img src="https://i.pravatar.cc/150?img=11"
+        class="w-28 h-28 rounded-full mx-auto object-cover">
+
+        <h2 class="mt-4 text-[22px] font-medium">Miss Elena</h2>
+        <p class="text-sky-400 text-[18px]">English</p>
+
+        <p class="mt-2 text-[12px] underline break-words px-3">elena@adoc.superate.org</p>
+
+        <p class="text-[18px] mt-4">Mon-Fri</p>
+        <p class="text-[18px]">07:00 A.M - 7:00 P.M</p>
+    </div>
+
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        “English is power.”
+    </div>
+</div>
+
+    <!-- FOOTER -->
+    <div class="bg-[#4fa4da] text-white min-h-[100px] flex items-center justify-center px-6 py-5">
+        <p class="text-[16px] leading-relaxed text-center">
+            “Sé honesto. Sé amable. Sé tú.”
+        </p>
+    </div>
+
+</div>
+
+      <button onclick="toggleTeachers()" class="bg-yellow-300 px-10 py-4 rounded-2xl font-bold text-2xl hover:bg-yellow-400 shadow-xl transition">
+    Ver más...
+</button>
+</div>
+    </div>
+
+</div>
+
+<script>
+
+function searchTeacher(){
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".teacher-card");
+
+    cards.forEach(card => {
+
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            card.style.display = "block";
+        }else{
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("keyup", searchTeacher);
+
+</script>
+
+</body>
+</html>
